@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mp_tictactoe/responsive/responsive.dart';
+import 'package:mp_tictactoe/widgets/custom_button.dart';
+import 'package:mp_tictactoe/widgets/custom_text.dart';
+import 'package:mp_tictactoe/widgets/custom_textfield.dart';
 
 class CreateRoomScreen extends StatefulWidget {
   static String routeName = '/create-room';
@@ -9,8 +13,41 @@ class CreateRoomScreen extends StatefulWidget {
 }
 
 class _CreateRoomScreenState extends State<CreateRoomScreen> {
+  final TextEditingController _nameController = TextEditingController();
+
+  @override
+  void dispose() {
+    super.dispose();
+    _nameController.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Scaffold();
+    final size = MediaQuery.of(context).size;
+    return Scaffold(
+      body: Responsive(
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            mainAxisAlignment: .center,
+            crossAxisAlignment: .center,
+            children: [
+              const CustomText(
+                shadows: [.new(blurRadius: 40, color: Colors.blue)],
+                text: 'Create Room',
+                fontSize: 48,
+              ),
+              SizedBox(height: size.height * 0.08),
+              CustomTextfield(
+                controller: _nameController,
+                hintText: 'Enter your nickname',
+              ),
+              SizedBox(height: size.height * 0.045),
+              CustomButton(onTap: () {}, text: 'Create Room'),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

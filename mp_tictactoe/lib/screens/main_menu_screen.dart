@@ -21,7 +21,7 @@ class MainMenuScreen extends StatelessWidget {
     return Scaffold(
       body: Responsive(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: .center,
           children: [
             CustomButton(onTap: () => createRoom(context), text: 'Create Room'),
             const SizedBox(height: 20),
